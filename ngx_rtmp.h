@@ -27,7 +27,7 @@ typedef struct ngx_rtmp_virtual_names_s  ngx_rtmp_virtual_names_t;
 #include "ngx_rtmp_variables.h"
 
 
-#if (NGX_WIN32)
+#if defined(_MSC_VER)
 typedef __int8              int8_t;
 typedef unsigned __int8     uint8_t;
 #endif
@@ -256,7 +256,7 @@ typedef struct {
 
 /* disable zero-sized array warning by msvc */
 
-#if (NGX_WIN32)
+#if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4200)
 #endif
@@ -406,7 +406,7 @@ struct ngx_rtmp_session_s {
 };
 
 
-#if (NGX_WIN32)
+#if defined(_MSC_VER)
 #pragma warning(pop)
 #endif
 

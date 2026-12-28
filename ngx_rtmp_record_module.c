@@ -525,7 +525,7 @@ ngx_rtmp_record_node_open(ngx_rtmp_session_t *s,
             lo = 0;
             hi = 0;
             lo = SetFilePointer(rctx->file.fd, lo, &hi, FILE_END);
-            file_size = (lo == INVALID_SET_FILE_POINTER ?
+            file_size = ((DWORD) lo == INVALID_SET_FILE_POINTER ?
                          (off_t) -1 : (off_t) hi << 32 | (off_t) lo);
         }
 #else

@@ -554,7 +554,7 @@ ngx_rtmp_stat_live_records(ngx_http_request_t *r, ngx_chain_t ***lll,
                     "%ui", ngx_cached_time->sec - rrctx->timestamp) - buf);
             NGX_RTMP_STAT_L("</time>\r\n");
             NGX_RTMP_STAT_L("<size>");
-            ngx_file_info((const char *)filename.data, &filebuf);
+            ngx_file_info(filename.data, &filebuf);
             NGX_RTMP_STAT(buf, ngx_snprintf(buf, sizeof(buf),
                         "%ui", ngx_file_size(&filebuf)) - buf);
             NGX_RTMP_STAT_L("</size>\r\n");
@@ -590,7 +590,7 @@ ngx_rtmp_stat_live_records(ngx_http_request_t *r, ngx_chain_t ***lll,
             NGX_RTMP_STAT(buf, ngx_snprintf(buf, sizeof(buf),
                     "%ui", ngx_cached_time->sec - rrctx->timestamp) - buf);
             NGX_RTMP_STAT_L(",\"size\":");
-            ngx_file_info((const char *)filename.data, &filebuf);
+            ngx_file_info(filename.data, &filebuf);
             NGX_RTMP_STAT(buf, ngx_snprintf(buf, sizeof(buf),
                         "%ui", ngx_file_size(&filebuf)) - buf);
             NGX_RTMP_STAT_L(",\"nframes\":");
